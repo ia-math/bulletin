@@ -271,7 +271,9 @@ st.markdown(
 Application créé par M. FARES (Professeur de mathématiques).
 
 - Le programme fournit une appréciation en fonction de la moyenne générale.
-- Les appréciations sont accordées selon le genre  (de données de l'INSEE).
+- La base de données contient 152 581 prénoms (données de l'INSEE)
+- Les appréciations sont accordées selon le genre.
+
 """
 )
 
