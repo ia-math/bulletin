@@ -9,24 +9,6 @@ import re
 
 import os
 
-FILE_COMPTEUR = "compteur_visites.txt"
-
-# Initialisation du fichier si absent
-if not os.path.exists(FILE_COMPTEUR):
-    with open(FILE_COMPTEUR, "w") as f:
-        f.write("0")
-
-# Lecture + incrémentation
-with open(FILE_COMPTEUR, "r") as f:
-    compteur = int(f.read().strip() or 0)
-compteur += 1
-with open(FILE_COMPTEUR, "w") as f:
-    f.write(str(compteur))
-
-# Affichage dans la barre latérale ou le header
-import streamlit as st
-st.sidebar.markdown(f"👁️ Bulletins générés : {compteur}")
-
 
 # Chargement base INSEE + fréquence
 FREQ_FILLE = defaultdict(int)
@@ -106,7 +88,7 @@ def appreciation_bull(prenom, moyenne, genre_):
 
     # 18.5 - 19
     if m >= 18.5:
-        return f"Très beau trimestre pour {prenom}, dont la maîtrise et l’investissement méritent d’être salués. Le sérieux et la constance sont remarquables. Félicitations."
+        return f"Très bon trimestre pour {prenom}, dont la maîtrise et l’investissement méritent d’être salués. Le sérieux et la constance sont remarquables. Félicitations."
 
     # 18 - 18.5
     if m >= 18:
@@ -154,7 +136,7 @@ def appreciation_bull(prenom, moyenne, genre_):
 
     # 12.5 - 13
     if m >= 12.5:
-        return f"Trimestre correct pour {prenom}. Un travail plus approfondi et constant permettrait d’atteindre un niveau supérieur."
+        return f"Trimestre correct pour {prenom}. Un travail plus approfondi et constant lui permettrait d’atteindre un niveau supérieur."
 
     # 12 - 12.5
     if m >= 12:
